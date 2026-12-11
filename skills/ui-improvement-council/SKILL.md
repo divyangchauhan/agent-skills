@@ -1,28 +1,53 @@
 ---
 name: ui-improvement-council
-description: Review and improve a UI using a fixed eight-category rubric and repeated implementation and review. Works with available agents, tools, source code, or supplied screenshots. Defaults to three rounds; the user can override the count and reviewers.
+description: Run repeated UI review and improvement with a fixed eight-category rubric. Use for council-driven UI refinement of source code, running apps, or supplied screenshots. Defaults to three rounds and adapts to available reviewers and tools.
 ---
 
 # UI improvement council
 
-Improve the UI named by the user or established by the current project. Default to three implementation-and-review rounds. Honor the user's scope, round count, reviewer choices, and existing permissions. A baseline review is separate from the requested rounds. A request to edit or explain this skill does not start the workflow.
+Follow the steps below for the target named by the user or established by the current project. Default to three implementation-and-review rounds; honor user overrides. Reviewing the baseline does not count as a round. Requests to edit or explain this skill do not execute it.
 
-This is a portable workflow, not a requirement to use a particular product, operating system, provider, model, subscription, or tool name. It can be installed as a skill or followed as a pasted prompt. Use capabilities actually available in the current chat.
+Use the current host's tools and permissions. This file also works as pasted instructions; installation, a particular provider, and Git are optional.
 
-## Choose an execution mode
+## 1. Establish the execution contract
 
-Inspect the supplied project, screenshots, and available tools. State the target, scope, requested rounds, and review mode briefly, then proceed. Ask only for information or access required for the next step that cannot be inferred from the supplied material.
+Inspect the supplied material and available capabilities. State the target, scope, requested rounds, editing access, visual evidence, and reviewer mode in a short progress update. Then proceed. Ask only for missing information required for the next dependent step.
 
-- With editable source and runtime access, implement changes and verify the running UI.
-- With editable source but no runtime access, implement supported changes and run available checks. Mark rendered appearance and interactions unverified. Do not award visual scores based only on source code.
-- With screenshots or a design artifact only, review the visible UI and give concrete revisions. Edit the artifact if supported and authorized. Otherwise provide an actionable change list. Request updated evidence when needed for another review; do not pretend recommendations were implemented.
-- With neither viewable UI nor relevant source, ask for the target URL, files, or screenshots needed to begin. Do not fabricate a baseline.
+| Available material and access | Work to perform | Completion limit |
+| --- | --- | --- |
+| Editable app and runtime | Implement, render, exercise, and review changes | Complete verified rounds when all evidence exists |
+| Source with no runtime or rendering | Make supported source changes or return a patch; run available checks | Visual scores and visual completion remain unverified |
+| Screenshots or a viewable design | Score visible states and give concrete revisions; edit the design if authorized and supported | Recommendations are not implementation; a design revision does not verify app behavior |
+| No relevant source or viewable UI | Ask for the target URL, files, or screenshots | No fabricated baseline or scores |
 
-A missing model catalog, delegation API, browser, terminal, Git repository, or filesystem is not by itself a reason to stop. Use the applicable mode above and state its limits. Never claim unavailable capabilities or bypass host permissions.
+A missing optional tool does not block useful work in another mode. Once available work is exhausted, report the specific missing evidence or access. Do not repeatedly rescore the same artifact to fill the requested count.
 
-## Fixed rubric and provenance
+Select reviewers separately from execution access:
 
-Score exactly these items from 0 to 10, preserving their names and order:
+- Prefer three independent vision-capable sessions when delegation is available and allowed. Different model families are useful but not required. Run sequentially if concurrency is limited.
+- Use one independent reviewer if that is all the host provides. Report the count.
+- With no delegation, perform one clearly labeled self-review per round. It is neither blind nor independent consensus.
+- Use real external ballots supplied by the user without inventing missing reviews.
+
+Honor explicitly required models or council sizes. If they are unavailable, ask before substituting. Otherwise choose available reviewers without requiring catalogs, new subscriptions, or service configuration. Use existing authorized access; do not change billing. Record any reviewer-mode changes between rounds.
+
+Done when the execution and review modes are known, or the concrete prerequisite is identified.
+
+## 2. Establish the baseline
+
+Preserve unrelated work and real user data. Use sample fixtures. Use a branch or isolated checkout when available and useful; otherwise make narrow edits in the authorized workspace or return a patch. Honor the user's selected base.
+
+Inventory in-scope screens and states with stable names. Include relevant menus, dialogs, empty, populated, loading, disabled, and error states. Capture supported themes and sizes where possible, recording the revision, viewport, and fixture state. With supplied images, mark unknown context as unknown.
+
+Derive behavioral checks from the actual product and changes: main task, navigation, keyboard access, validation, feedback, recovery, and persistence where applicable. Keep these separate from visual scores.
+
+Review the baseline using the rubric and review protocol below. Without viewable evidence, mark visual scoring unverified and proceed only with source-supported work.
+
+Done when the inventory, baseline evidence or explicit gaps, and initial findings are recorded.
+
+## Rubric and review protocol
+
+Score each screen and state separately from 0 to 10 using exactly:
 
 1. Typography
 2. Hierarchy
@@ -33,74 +58,41 @@ Score exactly these items from 0 to 10, preserving their names and order:
 7. Clarity
 8. Overall
 
-Overall is a separate judgment, not an arithmetic average. Keep functional checks separate. Do not invent weights, replacement categories, or numeric score anchors.
+Overall is its own judgment, not an average. Preserve these names and order. Do not introduce weights, replacement categories, or numeric score anchors. Use unverified instead of a number when evidence is insufficient. Use not applicable with a reason when the category has no relevant element, such as Iconography in an intentionally text-only UI. Keep that category in the ballot, exclude it from numeric aggregation, and do not add decorative elements merely to obtain a score.
 
-These categories come from an earlier user-provided review prompt attributed to Theo Browne's video. The original attachment was not recovered and the full list has not been independently verified against the video. The likely source is [Agents Sucked At UI, Until Today](https://www.youtube.com/watch?v=xq0eB8vxeqk). Preserve the saved rubric and disclose this attribution limit briefly. Browsing or recovering the video is not a prerequisite for running this workflow. If primary evidence supplied by the user contradicts the list, resolve that discrepancy with the user.
+Give independent reviewers fresh contexts with the same viewable evidence and rubric. They are read-only and do not spawn further agents. Withhold round numbers, targets, earlier scores, and other ballots. Use neutral labels and varied order for version comparisons. The implementation session does not vote in independent mode. In self-review mode, acknowledge that earlier context remains visible.
 
-The process below is a reusable workflow, not a claim to reproduce Theo's exact instructions.
+Verify image access through a quoted visible label and specific visual detail per screen, or two details for text-free components. A path alone is not image access. Repair delivery through supported tools or mark evidence unverified. Require a brief reason and evidence for every score and concrete next changes.
 
-## Select reviewers using available capabilities
+Preserve individual ballots and disagreements. For multiple reviewers, calculate category medians per state and report the actual reviewer count. For one reviewer, report that reviewer's score. Treat missing required ballots as incomplete, never as a zero or a carried-forward review.
 
-Honor explicit reviewer requirements in the current request. Otherwise prefer three independent, vision-capable reviewer sessions when delegation is available. Use distinct model families where supported; independent sessions of the same available model are acceptable. No provider catalog lookup is required when the host exposes only a fixed agent tool.
+The default workflow target is Overall of at least 9/10 for every required state, using the median with multiple reviewers. Honor user overrides. Keep the target out of independent briefs. High scores cannot close functional failures or evidence gaps.
 
-Choose the best available mode without requiring the user to configure new services:
+Provenance: these categories were recovered from a user-provided prompt attributed to Theo Browne's video. The original attachment and full video category list have not been independently verified. The likely source is [Agents Sucked At UI, Until Today](https://www.youtube.com/watch?v=xq0eB8vxeqk). Disclose this limit briefly. Source recovery is not a prerequisite. If supplied primary evidence conflicts with the saved rubric, resolve the discrepancy with the user. The surrounding workflow is not claimed as Theo's exact instructions.
 
-1. Multiple reviewer agents: give each the same evidence in a fresh context. Run in parallel or sequentially according to host limits.
-2. One reviewer agent: use it separately from the implementer and disclose the reviewer count.
-3. No delegation: perform one explicit self-review per round with the same rubric. Label it self-review. Do not impersonate multiple reviewers or claim independent consensus.
-4. External reviewers supplied by the user: incorporate their actual ballots and evidence without inventing missing reviews.
+## 3. Improve and review
 
-If the user explicitly requires particular models or a minimum independent council, report unavailable members and ask before substituting. Otherwise a smaller council or self-review is the default fallback. Report any change of review mode between rounds so score comparisons remain interpretable.
+For each requested round:
 
-Use existing authorized access. Do not require subscriptions, enable paid services, or change billing to run the skill. Use the host's native delegation mechanism if present and allowed. Reviewers are read-only, do not spawn more agents, and do not edit the implementation.
+1. Select concrete findings from the preceding review.
+2. Implement supported changes or, when editing is unavailable, provide an actionable patch or revision list.
+3. Run relevant available build, test, and interaction checks.
+4. Capture the changed UI or obtain updated evidence.
+5. Review that revised result using the selected mode and unchanged rubric.
+6. Record changes, scores, checks, regressions, disagreements, and pending work.
 
-The implementation session does not vote in independent council mode. In self-review mode its score is explicitly its own assessment.
+Recheck states affected by shared-component changes. Preserve behavior, data, and preferences unless their change was requested. Revise or revert regressions and review the retained result. Finish with coverage of the entire in-scope inventory.
 
-## Scope and baseline
+A verified implementation round requires an actual implemented revision, viewable post-change evidence, its review, and recorded behavioral check results or specific gaps. Report behavioral gaps even when visual review is complete. A design-only revision must be labeled as such. Source changes without rendering are implemented but visually unverified. Proposed patches and recommendations are not implemented changes.
 
-Record the target, requested round count, in-scope screens, and starting revision or artifact. Preserve unrelated work. Use an isolated branch or worktree when available and useful, especially for a dirty repository. Otherwise use the existing authorized workspace with narrow edits, or produce a patch. Git and worktrees are not prerequisites.
+Continue to the requested count even if the target score is reached, provided justified improvements remain. Stop at that count. If remaining work needs unavailable access or no supported improvement remains, report the actual progress and the reason. Never manufacture edits or reviews to claim completion.
 
-Inventory in-scope screens, components, and states with stable names. Include menus, dialogs, and empty, populated, loading, disabled, and error states where relevant and available. For a narrow request, cover the requested area and components affected by its changes.
+## 4. Record and hand off
 
-Use sample data. Protect real records, credentials, clipboard contents, and preferences. Capture relevant themes, sizes, and states when runtime tools permit. Record the viewport, revision, and fixture state needed to repeat the capture. With supplied screenshots, record only known context and mark missing context unknown.
+Keep a ledger in a file, or in the conversation when filesystem access is unavailable. Record the requested count, revision or artifact identities, review mode, reviewer count, changes, evidence, checks, and next step. Resume from it without repeating completed work or launching duplicate reviewers.
 
-Derive functional checks from the actual product: its main task, navigation, keyboard access, validation, feedback, recovery, and persistence where relevant. Check domain-specific risks exposed by the changes. These are behavioral checks, not extra scoring categories.
+Report before-and-after evidence, changes and reasons, individual scores and applicable medians, remaining findings, and verification limits. For tested behavioral fixes, provide reproduction steps and observed outcomes.
 
-Review the baseline in the selected review mode. If no viewable evidence is available, record visual scoring as unverified and proceed only with changes supported by the available evidence.
+Separate verified implementation rounds, visually unverified source revisions, design-only revisions, proposed changes, and review-only passes. Do not count one revision under multiple statuses to inflate progress.
 
-## Review procedure
-
-Give independent reviewers the same viewable evidence and exact rubric. Withhold the target score, round number, previous scores, and other reviewers' comments. Use neutral labels and varied ordering for version comparisons. In self-review mode acknowledge that prior context cannot be hidden; do not claim blindness.
-
-Verify that reviewers can inspect the actual images or rendered UI. A file path alone does not establish image access. Require a visible label and a specific detail for each screen, or two visible details for text-free components. Retry failed image delivery through supported tools. Mark inaccessible evidence unverified.
-
-Score each screen and state separately. Require a brief reason and evidence for each score, plus specific improvements. Use unverified instead of a number when the evidence is insufficient. Screenshots do not prove functional behavior.
-
-Preserve individual ballots and disagreements. With multiple reviewers, report each category's median and reviewer count for each state. With one reviewer or self-review, report the actual score and mode rather than a council median. Do not count missing ballots or carry forward scores as fresh reviews.
-
-The default quality target is Overall of at least 9/10 per in-scope screen and state, using the median where a council exists. Honor user overrides. This is a workflow target, not a source-verified rubric definition. Keep it out of independent reviewer briefs. Scores do not override functional failures or unverified states.
-
-## Improvement rounds
-
-For each requested round, defaulting to three:
-
-1. Select the highest-impact concrete findings from the preceding review.
-2. Implement evidence-supported changes using the available editing tools.
-3. Run available build, test, and interaction checks relevant to the changes.
-4. Capture the revised UI, or obtain an updated artifact when capture is unavailable.
-5. Review the actual revised result using the selected review mode and unchanged rubric.
-6. Record changes, scores, evidence, regressions, disagreements, and open findings.
-
-Recheck screens affected by shared-component changes. Preserve behavior, stored data, and preferences unless the user requested changes to them. Revert or revise regressions and review the retained result. Complete a final review of the in-scope inventory to the extent available evidence permits.
-
-Do not stop early solely because the target score is reached, and do not exceed the requested count. Do not manufacture edits to fill rounds. If no justified improvement remains, report the stall and the actual count. Recommendation-only passes, unchanged screenshot rescoring, and source edits without visual verification are not completed visually verified implementation rounds.
-
-Keep a progress ledger in a file when possible. Otherwise include a compact ledger in the conversation so it can be copied into another chat. Track requested rounds, revision or artifact identities, review mode, reviewer count, completed changes and checks, evidence, and pending steps. Resume without repeating completed work or launching duplicate reviewers.
-
-## Deliverables and authorization
-
-Report what changed and why, available before-and-after evidence, each reviewer's scores or clearly labeled self-review scores, remaining findings, and verification limits. Include reproduction steps and observed outcomes for behavioral fixes where tested.
-
-State completed implementation rounds, review-only passes, and any incomplete rounds separately. Distinguish implemented changes from recommendations and tested behavior from assumptions. Do not claim that a plan, mockup, or generated screenshot proves the running application changed.
-
-Leave edits or patches ready for review. This workflow alone does not authorize publishing, pushing, opening a PR, installing, or releasing. Follow any such authorization already explicitly given by the user; do not ask for it again merely because this skill was loaded.
+Leave edits or patches ready for review. This skill alone does not authorize pushes, PRs, publishing, installation, or release. Honor explicit authorization already supplied by the user without asking for it again.

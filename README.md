@@ -41,6 +41,10 @@ For a strict council, replace the fallback sentence with: "If a requested review
 
 Copy `skills/ui-improvement-council` into the skill directory supported by your agent. For Codex, this is usually `~/.codex/skills/`. Where supported, invoke `$ui-improvement-council`. If your host does not support skills, attach or paste `SKILL.md` as ordinary instructions.
 
+## Validation
+
+See the [UI council execution trials](validation/ui-improvement-council.md) for tested behaviors, the correction they exposed, and remaining limits.
+
 ## Add a skill
 
 Create `skills/<skill-name>/SKILL.md` with `name` and `description` YAML frontmatter. Add supporting files only when needed and link them from the entrypoint. Add the skill to the table above.
