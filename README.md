@@ -1,44 +1,49 @@
 # Agent skills
 
-Reusable agent skills maintained by Divyang Chauhan. Each skill lives in its own folder under `skills/` with a `SKILL.md` entrypoint.
+Reusable agent skills maintained by Divyang Chauhan. Each skill has its own folder under `skills/` and a `SKILL.md` entrypoint.
 
 ## Available skills
 
 | Skill | Purpose |
 | --- | --- |
-| [ui-improvement-council](skills/ui-improvement-council/SKILL.md) | Improve an app through five independent visual reviews per round. Defaults to three rounds; users can override the count. |
+| [ui-improvement-council](skills/ui-improvement-council/SKILL.md) | Review and improve any UI using eight fixed categories. Defaults to three rounds and available reviewers, with an honest self-review fallback. |
 
-## Use in a new chat
+## Use in any agent chat
 
-Open the target application's project and paste:
-
-```text
-Read and follow the complete skill at:
-https://github.com/divyangchauhan/agent-skills/blob/main/skills/ui-improvement-council/SKILL.md
-
-Run this UI improvement council on the application in the current project. Use the default three rounds and the five specified subscription reviewers. Preserve the exact eight-category rubric. Build and run the actual app, implement improvements, and retain the review and interaction evidence. Leave changes ready for review in an isolated checkout.
-```
-
-To run 20 rounds on Shruti instead:
+Attach or paste [SKILL.md](skills/ui-improvement-council/SKILL.md), or ask the agent to read its raw URL if it has web access:
 
 ```text
-Read and follow the complete skill at:
-https://github.com/divyangchauhan/agent-skills/blob/main/skills/ui-improvement-council/SKILL.md
+Read and follow:
+https://raw.githubusercontent.com/divyangchauhan/agent-skills/main/skills/ui-improvement-council/SKILL.md
 
-Run this workflow on Shruti for 20 complete implementation-and-review rounds, overriding the three-round default. Cover the whole app, including the floating microphone bar, dictation and foreground insertion, Settings, shortcut capture, tray controls, and other screens present in the build.
-
-Use Antigravity Neon, Opus 5.5, and Sonnet, plus OpenAI GPT-6.1 Sol and GPT-6 Astra, through my subscriptions. Resolve model identifiers before implementation and ask me if a requested model is unavailable or ambiguous.
-
-Preserve the exact eight-category rubric and disclose its source-verification limitation. Capture the baseline, run the actual app, verify interactions, and keep a durable round ledger. Protect my real data and settings. Leave changes ready for review in an isolated worktree. Do not push, open a PR, install, or release unless I separately ask.
+Apply this workflow to the application in this project for three rounds. Use the reviewers and tools available in this environment. If delegation is unavailable, use clearly labeled self-review. Preserve the eight rubric categories. Implement changes where you have editing access and report verification limits honestly.
 ```
 
-The linked `SKILL.md` contains the full workflow. If an agent cannot fetch GitHub files, attach that file or paste its contents into the chat.
+The skill needs no particular provider, model, operating system, terminal, browser tool, or Git workflow. It can work with source code, a running UI, editable design artifacts, or supplied screenshots. A chat without editing or runtime access can provide reviews and proposed revisions, but cannot complete verified implementation rounds on its own.
 
-To install locally in Codex, copy `skills/ui-improvement-council` into the Codex skills directory, usually `~/.codex/skills/`. Invoke `$ui-improvement-council` from the target project and specify a round count if different from three.
+To override the count or scope, append instructions such as:
+
+```text
+Use 20 rounds instead of three. The target is Shruti. Cover the whole app, including dictation, foreground insertion, the floating microphone bar, Settings, shortcut capture, and tray controls. Protect my real data and settings.
+```
+
+## Optional preferred council
+
+When the environment supports these subscriptions and model names, you can request:
+
+```text
+Prefer Antigravity Neon, Opus 5.5, and Sonnet, plus OpenAI GPT-6.1 Sol and GPT-6 Astra. Resolve their actual identifiers using the available host tools. If unavailable, use available reviewers and disclose the change. Do not enable paid services or change billing.
+```
+
+For a strict council, replace the fallback sentence with: "If a requested reviewer is unavailable, ask me before substituting." These model names are preferences, not portable dependencies or a guarantee of availability.
+
+## Install as a skill
+
+Copy `skills/ui-improvement-council` into the skill directory supported by your agent. For Codex, this is usually `~/.codex/skills/`. Where supported, invoke `$ui-improvement-council`. If your host does not support skills, attach or paste `SKILL.md` as ordinary instructions.
 
 ## Add a skill
 
-Create `skills/<skill-name>/SKILL.md` with `name` and `description` YAML frontmatter. Keep instructions specific to that workflow. Add supporting files only when needed, link them from the entrypoint, and add the skill to the table above.
+Create `skills/<skill-name>/SKILL.md` with `name` and `description` YAML frontmatter. Add supporting files only when needed and link them from the entrypoint. Add the skill to the table above.
 
 ## Attribution
 
