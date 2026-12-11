@@ -38,7 +38,7 @@ Use these five independent reviewers in every review round:
 | Opus 5.5 | User's Antigravity subscription |
 | Sonnet | User's Antigravity subscription |
 | GPT-6.1 Sol | User's OpenAI subscription |
-| GPT-6.1 Astra | User's OpenAI subscription |
+| GPT-6 Astra | User's OpenAI subscription |
 
 Inspect the environment's provider catalogs before implementation. Resolve each requested name to its exact provider and model identifier. Report the selected Sonnet version. Catalog presence alone does not prove successful execution or image access.
 

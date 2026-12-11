@@ -27,7 +27,7 @@ https://github.com/divyangchauhan/agent-skills/blob/main/skills/ui-improvement-c
 
 Run this workflow on Shruti for 20 complete implementation-and-review rounds, overriding the three-round default. Cover the whole app, including the floating microphone bar, dictation and foreground insertion, Settings, shortcut capture, tray controls, and other screens present in the build.
 
-Use Antigravity Neon, Opus 5.5, and Sonnet, plus OpenAI GPT-6.1 Sol and GPT-6.1 Astra, through my subscriptions. Resolve model identifiers before implementation and ask me if a requested model is unavailable or ambiguous.
+Use Antigravity Neon, Opus 5.5, and Sonnet, plus OpenAI GPT-6.1 Sol and GPT-6 Astra, through my subscriptions. Resolve model identifiers before implementation and ask me if a requested model is unavailable or ambiguous.
 
 Preserve the exact eight-category rubric and disclose its source-verification limitation. Capture the baseline, run the actual app, verify interactions, and keep a durable round ledger. Protect my real data and settings. Leave changes ready for review in an isolated worktree. Do not push, open a PR, install, or release unless I separately ask.
 ```
